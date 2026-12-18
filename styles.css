@@ -218,8 +218,10 @@ h1, h2, h3, p { margin-top: 0; }
 .faq-list details[open] summary span { transform: rotate(45deg); }
 .faq-list details p { max-width: 720px; margin: 0; padding: 0 35px 19px 4px; color: #4e5c79; font-size: 14px; line-height: 1.75; }
 .contact-section { padding: 76px 0; color: white; background: radial-gradient(ellipse at 75% 25%, #263ca8 0%, transparent 45%), linear-gradient(120deg, #07112e, #111d62); }
-.contact-inner { display: flex; align-items: center; justify-content: flex-start; gap: 40px; }
-.contact-inner > div:first-child { width: 100%; max-width: 760px; }
+.contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 380px); align-items: center; gap: 40px; }
+.contact-inner > div:first-child { min-width: 0; max-width: 760px; }
+.contact-certificate { width: 100%; max-width: 420px; justify-self: end; }
+.contact-certificate img { display: block; width: 100%; height: auto; }
 .contact-inner h2 { margin-bottom: 17px; color: white; }
 .contact-inner > div:first-child > p:not(.eyebrow) { max-width: 550px; color: #d4def7; font-size: 15px; line-height: 1.8; }.social-heading { margin: 0; color: #e2eaff; font-size: 14px; font-weight: 700; }
 .social-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -297,6 +299,8 @@ h1, h2, h3, p { margin-top: 0; }
 }
 @media (max-width: 980px) {
   .section-container, .hero-inner, .quick-bar-inner { width: min(100% - 48px, 760px); }
+  .contact-inner { grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); gap: 24px; }
+  .contact-certificate { max-width: 300px; }
   .hero-inner { min-height: 535px; gap: 34px; }
   .quick-bar-inner { grid-template-columns: repeat(2, 1fr); padding-block: 12px; }
   .quick-bar-inner > div { padding: 12px 14px; border-right: 0; }
@@ -397,7 +401,8 @@ h1, h2, h3, p { margin-top: 0; }
   .faq-list summary { min-height: 58px; font-size: 14px; }
   .faq-list details p { font-size: 13px; }
   .contact-section { padding-block: 59px; }
-  .contact-inner { align-items: stretch; flex-direction: column; gap: 28px; }
+  .contact-inner { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 28px; }
+  .contact-certificate { max-width: min(100%, 360px); justify-self: center; }
   .contact-inner > div:first-child > p:not(.eyebrow) { font-size: 14px; }
   .footer { padding: 30px 0 17px; }
   .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 14px; }
